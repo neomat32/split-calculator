@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://neomat32.github.io/split-calculator/sitemap.xml
