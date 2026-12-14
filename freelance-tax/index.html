@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>프리랜서 3.3% 원천징수 계산기 · 5월에 돌려받는 돈까지</title>
+<meta name="description" content="계약금액을 넣으면 3.3% 원천징수액과 실수령액이 바로 나옵니다. 연간 수입·경비·공제를 넣으면 5월 종합소득세에서 환급인지 추가 납부인지도 계산합니다. 3.3%와 8.8% 차이, 단순경비율 구간, 놓치는 공제까지 정리했습니다.">
+<meta name="keywords" content="3.3 계산기, 프리랜서 원천징수 계산기, 3.3% 원천징수, 사업소득 3.3, 기타소득 8.8, 종합소득세 환급 계산, 단순경비율 인적용역, 프리랜서 5월 종합소득세">
+<meta property="og:title" content="프리랜서 3.3% 원천징수 계산기 · 5월에 돌려받는 돈까지">
+<meta property="og:description" content="3.3%는 미리 낸 세금입니다. 5월에 얼마가 돌아오고 얼마를 더 내는지까지 한 번에 계산하세요.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://neomat32.github.io/split-calculator/freelance-tax/">
+<meta property="og:image" content="https://neomat32.github.io/split-calculator/og-calculator.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://neomat32.github.io/split-calculator/freelance-tax/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "3.3%는 세금을 다 낸 건가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 3.3%는 소득세 3%와 그 10%인 지방소득세 0.3%를 합친 '미리 내는 세금'입니다. 다음 해 5월에 1년치 수입과 경비를 모아 종합소득세를 다시 계산하고, 미리 낸 세금과 차액을 정산합니다. 수입이 적으면 돌려받고, 3.3%로는 부족할 만큼 소득이 크면 더 냅니다." } },
+    { "@type": "Question", "name": "부가세 포함 금액에 3.3%를 곱하면 안 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원천징수는 공급가액에 적용합니다. 계약금액이 부가세 포함 330만 원이라면 공급가액은 300만 원이고, 3.3%는 99,000원입니다. 330만 원 전체에 곱해 108,900원으로 계산하면 9,900원을 더 떼는 셈이 됩니다. 다만 인적용역은 부가세가 면세인 경우가 많아, 세금계산서에 부가세가 따로 적혀 있는지부터 확인하세요." } },
+    { "@type": "Question", "name": "3.3%와 8.8%는 무엇이 다른가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "3.3%는 계속·반복해서 제공하는 용역의 대가인 사업소득에, 8.8%는 강연료·원고료처럼 일시적으로 제공한 인적용역의 대가인 기타소득에 적용됩니다. 8.8%는 세율이 아니라 받은 금액의 60%를 필요경비로 빼고 남은 40%에 20%와 지방소득세 2%를 매긴 결과입니다. 기타소득금액이 건별 5만 원 이하(지급액 12만 5천 원 이하)면 세금을 떼지 않습니다." } },
+    { "@type": "Question", "name": "원천징수를 한 번도 안 당했으면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "5월에 직접 신고·납부해야 합니다. 3.3%를 떼지 않은 수입이 섞여 있으면 미리 낸 세금이 없으므로 정산 결과가 추가 납부로 나오기 쉽습니다. 신고 기한을 넘기면 무신고 가산세(납부세액의 20% 또는 수입금액의 0.07% 중 큰 금액)가 붙습니다." } },
+    { "@type": "Question", "name": "프리랜서도 의료비·월세 세액공제를 받을 수 있나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "원칙적으로는 근로소득자만 받습니다. 사업소득만 있는 경우 기본공제·연금보험료 공제·노란우산공제 소득공제와 표준세액공제(7만 원)는 받지만, 의료비·교육비·월세·기부금 세액공제는 받지 못합니다. 다만 성실사업자이거나 성실신고확인서를 제출한 사업자는 예외적으로 받을 수 있고, 이때는 표준세액공제와 중복해 받을 수 없습니다." } },
+    { "@type": "Question", "name": "언제까지 신고해야 하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "2026년에 번 사업소득은 2027년 5월 1일부터 31일까지 종합소득세로 신고합니다. 성실신고확인대상자는 6월 30일까지입니다. 홈택스에서 미리 채워진 신고서를 확인하고 경비·공제만 손보는 방식으로 진행할 수 있습니다." } }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "프리랜서 3.3% 원천징수 계산기 · 5월에 돌려받는 돈까지",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-14",
+  "dateModified": "2026-12-14",
+  "author": { "@type": "Organization", "name": "에비던스 실무서식" },
+  "publisher": { "@type": "Organization", "name": "에비던스 실무서식" },
+  "mainEntityOfPage": "https://neomat32.github.io/split-calculator/freelance-tax/"
+}
+</script>
+<style>
+  :root{
+    --ink:#15202b; --sub:#5b6b7b; --line:#e3e8ee; --bg:#f6f8fa;
+    --brand:#1f6feb; --brand-soft:#eaf2ff; --ok:#0f7b4f; --warn:#a3560a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.7; font-size:16px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:24px 18px 64px}
+  nav.site{font-size:.85rem; color:var(--sub); margin-bottom:14px}
+  nav.site a{color:var(--sub); text-decoration:none; border-bottom:1px solid var(--line)}
+  header h1{font-size:1.45rem; line-height:1.35; margin:8px 0 6px; letter-spacing:-.02em}
+  header p.lead{margin:0 0 20px; color:var(--sub); font-size:.95rem}
+  .card{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin-bottom:16px}
+  h2{font-size:1.12rem; margin:34px 0 10px; letter-spacing:-.01em}
+  h3{font-size:.98rem; margin:20px 0 6px}
+  p{margin:8px 0}
+  .muted{color:var(--sub); font-size:.9rem}
+  ol,ul{padding-left:20px; margin:8px 0}
+  li{margin:6px 0}
+  table{width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:.93rem}
+  th,td{padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  th{font-size:.84rem; color:var(--sub); font-weight:600; background:#fbfcfd}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+  .cta{background:var(--brand-soft); border:1px solid #cfe0ff; border-radius:14px; padding:18px; margin-top:18px}
+  .cta h3{margin:0 0 6px; font-size:1.02rem}
+  .cta a.btn{
+    display:inline-block; margin-top:8px; background:var(--brand); color:#fff; text-decoration:none;
+    padding:11px 16px; border-radius:10px; font-weight:700; font-size:.95rem;
+  }
+  details{border-top:1px solid var(--line); padding:12px 0}
+  details:first-of-type{border-top:0}
+  summary{font-weight:600; cursor:pointer; font-size:.95rem}
+  details p{margin:8px 0 0; color:var(--sub); font-size:.9rem}
+  .note{background:#fff8ee; border:1px solid #f3e0c8; color:var(--warn); border-radius:10px; padding:11px 13px; font-size:.88rem; margin:14px 0}
+  footer{margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--sub); font-size:.8rem}
+  footer p{margin:4px 0}
+
+  /* calculator */
+  .calc{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0 8px}
+  .calc h3{margin:0 0 4px; font-size:1.02rem}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; margin-top:14px}
+  .field label{display:block; font-size:.82rem; color:var(--sub); margin-bottom:4px}
+  .field .row{display:flex; align-items:center; gap:6px}
+  .field input{
+    width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px;
+    font-size:1rem; font-variant-numeric:tabular-nums; background:#fdfefe; color:var(--ink);
+  }
+  .field input:focus{outline:2px solid #cfe0ff; border-color:var(--brand)}
+  .field .unit{font-size:.82rem; color:var(--sub); white-space:nowrap}
+  select{padding:9px 10px; border:1px solid var(--line); border-radius:9px; font-size:1rem; background:#fdfefe; width:100%}
+  .result{margin-top:18px; border-top:1px solid var(--line); padding-top:16px}
+  .total{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .total .label{font-size:.9rem; color:var(--sub)}
+  .total .amount{font-size:1.6rem; font-weight:800; color:var(--brand); font-variant-numeric:tabular-nums}
+  .kv{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:.92rem}
+  .kv:last-child{border-bottom:0}
+  .kv .k{color:var(--sub)}
+  .kv .v{font-variant-numeric:tabular-nums; font-weight:600}
+  .kv .v.minus{color:#b42318}
+  .kv .v.plus{color:var(--ok)}
+  .hintline{margin:12px 0 0; font-size:.9rem; background:#f8fbff; border:1px solid #e0ebfa; border-radius:10px; padding:11px 13px}
+  .hintline strong{color:var(--brand)}
+  .subtabs{display:flex; gap:8px; margin:6px 0 0; flex-wrap:wrap}
+  .subtabs span{font-size:.8rem; color:var(--sub); background:#f2f5f9; border-radius:99px; padding:4px 10px}
+  @media (max-width:460px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="site"><a href="https://neomat32.github.io/split-calculator/">통장쪼개기 계산기</a> · <a href="https://neomat32.github.io/split-calculator/yearend/">연말정산 환급 계산기</a> · <a href="https://neomat32.github.io/split-calculator/banseongmun/">반성문 쓰는 법</a> · 프리랜서 3.3%</nav>
+
+<header>
+  <h1>3.3% 떼고 나면 끝일까 — 프리랜서 원천징수와 5월 정산</h1>
+  <p class="lead">통장에 96만 7천 원이 들어왔을 때, 빠진 3만 3천 원이 세금을 다 낸 돈인지 아닌지가 헷갈립니다. 여기서는 지급 건별로 실제로 떼이는 금액과, 다음 해 5월에 돌려받을지 더 낼지를 이어서 계산합니다.</p>
+</header>
+
+<div class="calc">
+  <h3>① 지급 한 건 — 얼마 떼고 얼마 들어오나</h3>
+  <p class="muted" style="margin:0 0 2px">계약서 금액을 그대로 넣으세요. 부가세가 포함돼 있으면 공급가액으로 나눠서 계산합니다.</p>
+  <div class="grid">
+    <div class="field"><label for="amount">계약·지급 금액</label><div class="row"><input id="amount" type="number" inputmode="numeric" min="0" step="10000" value="3300000"><span class="unit">원</span></div></div>
+    <div class="field"><label for="vat">부가세</label>
+      <select id="vat"><option value="no" selected>공급가액만 (부가세 별도·면세)</option><option value="yes">부가세 포함 (총액)</option></select>
+    </div>
+    <div class="field"><label for="count">지급 건수</label><div class="row"><input id="count" type="number" inputmode="numeric" min="1" step="1" value="1"><span class="unit">건</span></div></div>
+    <div class="field"><label for="kind">소득 구분</label>
+      <select id="kind"><option value="biz" selected>사업소득 (계속·반복)</option><option value="etc">기타소득 (일시적)</option></select>
+    </div>
+  </div>
+  <div class="result">
+    <div class="total">
+      <span class="label">실수령액</span>
+      <span class="amount" id="net">-</span>
+    </div>
+    <div class="kv"><span class="k">공급가액 (세금 계산 기준)</span><span class="v" id="base">-</span></div>
+    <div class="kv"><span class="k" id="whLabel">원천징수 (소득세 + 지방소득세)</span><span class="v minus" id="wh">-</span></div>
+    <div class="kv" id="otherRow"><span class="k">같은 금액을 기타소득으로 받으면</span><span class="v" id="other">-</span></div>
+    <div class="kv"><span class="k" id="annualLabel">1년 내내 같은 금액이면 미리 내는 소득세 합계</span><span class="v" id="annual">-</span></div>
+  </div>
+  <p class="hintline" id="hint">-</p>
+</div>
+
+<div class="calc">
+  <h3>② 1년 정산 — 5월에 돌려받나, 더 내나</h3>
+  <p class="muted" style="margin:0 0 2px">연간 수입과 경비·공제를 넣으면 종합소득세를 다시 계산해 미리 낸 3.3%와 비교합니다. 단위는 <b>만 원</b>입니다.</p>
+  <div class="grid">
+    <div class="field"><label for="income">연간 수입 (공급가액)</label><div class="row"><input id="income" type="number" inputmode="numeric" min="0" step="100" value="4000"><span class="unit">만원</span></div></div>
+    <div class="field"><label for="upjong">업종 (단순경비율)</label>
+      <select id="upjong">
+        <option value="64.1,49.7" selected>기타 인적용역·1인미디어 (64.1%)</option>
+        <option value="64.4,50.2">소프트웨어 프리랜서 (64.4%)</option>
+        <option value="58.7,42.2">작가 (58.7%)</option>
+        <option value="61.7,46.4">학원강사·재단사 (61.7%)</option>
+        <option value="58.4,41.8">자문·감독·고문 (58.4%)</option>
+        <option value="custom">실제 경비 직접 입력</option>
+      </select>
+    </div>
+    <div class="field"><label for="expenseManual">실제 경비 (직접 입력 시)</label><div class="row"><input id="expenseManual" type="number" inputmode="numeric" min="0" step="10" value="0" disabled><span class="unit">만원</span></div></div>
+    <div class="field"><label for="family">부양가족 수 (본인 포함)</label><div class="row"><input id="family" type="number" inputmode="numeric" min="1" step="1" value="1"><span class="unit">명</span></div></div>
+    <div class="field"><label for="pension">국민연금 납입 (연)</label><div class="row"><input id="pension" type="number" inputmode="numeric" min="0" step="10" value="0"><span class="unit">만원</span></div></div>
+    <div class="field"><label for="retire">노란우산공제 납입 (연)</label><div class="row"><input id="retire" type="number" inputmode="numeric" min="0" step="10" value="0"><span class="unit">만원</span></div></div>
+  </div>
+  <div class="result">
+    <div class="total">
+      <span class="label" id="settleLabel">5월 정산</span>
+      <span class="amount" id="settle">-</span>
+    </div>
+    <div class="kv"><span class="k">필요경비</span><span class="v" id="expense">-</span></div>
+    <div class="kv"><span class="k">소득금액 (수입 − 경비)</span><span class="v" id="bizIncome">-</span></div>
+    <div class="kv"><span class="k">소득공제 합계</span><span class="v" id="deduction">-</span></div>
+    <div class="kv"><span class="k">과세표준</span><span class="v" id="taxBase">-</span></div>
+    <div class="kv"><span class="k">산출세액 − 표준세액공제 7만 원</span><span class="v" id="decided">-</span></div>
+    <div class="kv"><span class="k">이미 낸 소득세 (수입의 3%)</span><span class="v" id="prepaid">-</span></div>
+    <div class="kv"><span class="k">지방소득세 정산 (결정세액의 10% − 기납부 0.3%)</span><span class="v" id="local">-</span></div>
+  </div>
+  <p class="hintline" id="yearHint">-</p>
+</div>
+
+<h2>3.3%는 세금 두 개를 합친 숫자입니다</h2>
+<p>프리랜서 계약서에 적힌 3.3%는 소득세 3%와 그 10%에 해당하는 지방소득세 0.3%를 합친 값입니다. 세율이라기보다 <strong>일을 준 회사가 대신 떼서 나라에 먼저 내 주는 돈</strong>에 가깝습니다. 그래서 3.3%를 떼였다고 1년 세금이 끝난 것이 아니고, 다음 해 5월에 1년치를 다시 계산해 차액을 정산합니다.</p>
+<p>정산에서 갈리는 이유는 단순합니다. 3.3%는 <strong>수입 전체</strong>에 붙지만, 실제 세금은 <strong>수입에서 경비와 공제를 뺀 금액</strong>에 붙기 때문입니다. 수입이 적고 경비·공제가 많으면 미리 낸 세금이 남아 돌아오고, 소득이 커지면 3.3%로는 모자라서 더 냅니다. 아래 표는 기타 인적용역(단순경비율 64.1%) 기준으로, 본인 기본공제와 표준세액공제만 적용했을 때의 결과입니다.</p>
+
+<table>
+  <thead>
+    <tr><th>연 수입</th><th class="num">소득금액</th><th class="num">결정세액</th><th class="num">미리 낸 3%</th><th class="num">5월 결과</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>2,000만 원</td><td class="num">718만 원</td><td class="num">27만 800원</td><td class="num">60만 원</td><td class="num plus">환급 32만 9,200원</td></tr>
+    <tr><td>3,000만 원</td><td class="num">1,077만 원</td><td class="num">48만 6,200원</td><td class="num">90만 원</td><td class="num plus">환급 41만 3,800원</td></tr>
+    <tr><td>4,000만 원</td><td class="num">1,436만 원</td><td class="num">70만 1,600원</td><td class="num">120만 원</td><td class="num plus">환급 49만 8,400원</td></tr>
+    <tr><td>5,000만 원</td><td class="num">1,939만 원</td><td class="num">135만 3,500원</td><td class="num">150만 원</td><td class="num plus">환급 14만 6,500원</td></tr>
+    <tr><td>6,000만 원</td><td class="num">2,442만 원</td><td class="num">210만 8,000원</td><td class="num">180만 원</td><td class="num minus">추가 납부 30만 8,000원</td></tr>
+    <tr><td>7,000만 원</td><td class="num">2,945만 원</td><td class="num">286만 2,500원</td><td class="num">210만 원</td><td class="num minus">추가 납부 76만 2,500원</td></tr>
+  </tbody>
+</table>
+<p class="muted">소득세만 비교한 금액이고, 지방소득세 10%는 따로 정산됩니다. 부양가족이 있거나 국민연금·노란우산에 넣은 돈이 있으면 추가 납부가 줄거나 환급이 늘어납니다. ② 계산기에 내 숫자를 넣으면 그 경우까지 반영됩니다.</p>
+
+<h2>3.3%와 8.8%, 어느 쪽으로 떼이나</h2>
+<p>같은 100만 원이라도 어떤 이름으로 지급되느냐에 따라 떼는 금액이 다릅니다. 기준은 금액이나 직업이 아니라 <strong>계속·반복인지, 일시적인지</strong>입니다.</p>
+<table>
+  <thead><tr><th>구분</th><th>사업소득 3.3%</th><th>기타소득 8.8%</th></tr></thead>
+  <tbody>
+    <tr><td>해당하는 일</td><td>매달 들어오는 외주, 전업 강의, 계속 맡는 디자인·개발</td><td>한 번 한 강연, 원고료, 심사료, 자문 1건</td></tr>
+    <tr><td>계산 방식</td><td>지급액 × 3% + 지방세 0.3%</td><td>(지급액 − 필요경비 60%) × 20% + 지방세 2%</td></tr>
+    <tr><td>100만 원일 때</td><td>33,000원 떼고 967,000원</td><td>88,000원 떼고 912,000원</td></tr>
+    <tr><td>세금이 0원인 구간</td><td>소득세가 1,000원 미만이면 징수하지 않음</td><td>기타소득금액이 건별 5만 원 이하 (지급액 12만 5천 원 이하)</td></tr>
+    <tr><td>5월 신고</td><td>원칙적으로 신고 대상</td><td>연간 기타소득금액 300만 원 이하면 분리과세로 끝낼 수 있음</td></tr>
+  </tbody>
+</table>
+<div class="note">강연을 한 번 하고 100만 원을 받았는데 8.8%가 아니라 3.3%로 떼였다면, 그 지급은 사업소득으로 처리된 것입니다. 반대로 매달 같은 강의를 하는데 8.8%로 떼였다면 나중에 소득 구분이 다투어질 수 있습니다. 계약 형태와 지급 횟수를 남겨 두세요.</div>
+
+<h2>부가세가 붙은 금액에 3.3%를 그대로 곱하면 틀립니다</h2>
+<p>원천징수는 부가세를 뺀 <strong>공급가액</strong>에 적용합니다. 계약금액이 부가세 포함 330만 원이면 공급가액은 300만 원, 원천징수는 99,000원입니다. 330만 원 전체에 3.3%를 곱해 108,900원으로 계산하면 9,900원을 더 떼는 셈이 됩니다. ① 계산기에서 '부가세 포함'을 고르면 이 계산을 대신 해 줍니다.</p>
+<p>다만 작가·강사·개발자 같은 인적용역은 부가세가 면세인 경우가 많습니다. 세금계산서에 부가세가 따로 적혀 있지 않다면 면세로 보고 계약금액 전체가 공급가액이라고 보면 됩니다. 사업자등록을 하고 과세 유형으로 신고했다면 계산서 발행 방식부터 확인하세요.</p>
+
+<h2>경비는 어디까지 인정되나 — 단순경비율과 장부</h2>
+<p>장부를 쓰지 않고 추계로 신고할 때 쓰는 경비율이 단순경비율입니다. 인적용역은 <strong>당해 연도 수입 4,000만 원까지는 기본율, 4,000만 원을 넘는 금액에는 더 낮은 초과율</strong>을 적용합니다. 수입 전체에 기본율을 곱하면 경비가 실제보다 크게 잡혀 세금을 적게 예상하게 됩니다.</p>
+<table>
+  <thead><tr><th>업종</th><th class="num">4,000만 원 이하</th><th class="num">4,000만 원 초과분</th></tr></thead>
+  <tbody>
+    <tr><td>기타 인적용역·1인미디어콘텐츠창작자</td><td class="num">64.1%</td><td class="num">49.7%</td></tr>
+    <tr><td>소프트웨어 프리랜서</td><td class="num">64.4%</td><td class="num">50.2%</td></tr>
+    <tr><td>작가</td><td class="num">58.7%</td><td class="num">42.2%</td></tr>
+    <tr><td>학원강사·재단사</td><td class="num">61.7%</td><td class="num">46.4%</td></tr>
+    <tr><td>자문·감독·지도·고문</td><td class="num">58.4%</td><td class="num">41.8%</td></tr>
+  </tbody>
+</table>
+<p class="muted">위 비율은 국세청의 2025년 귀속 경비율 고시(제2026-14호) 기준입니다. 2026년 귀속 경비율은 2027년 3월경 고시되므로, 신고할 때 홈택스 신고도움 서비스에서 내 업종의 고시 비율을 다시 확인하세요.</p>
+<p>단순경비율을 쓸 수 있는지는 <strong>직전 연도 수입</strong>으로 먼저 판단합니다. 계속 사업자는 직전 연도 수입이 3,600만 원 미만이고 해당 연도 수입이 7,500만 원 미만일 때, 새로 시작한 사업자는 해당 연도 수입이 7,500만 원 미만일 때 단순경비율 대상입니다. 인적용역 수입이 7,500만 원을 넘으면 복식부기 의무가 생기고, 장부 없이 추계로 신고하면 무신고로 보아 가산세가 붙습니다. 전문직(변호사·세무사·건축사 등)은 수입과 관계없이 복식부기의무자입니다.</p>
+<p>실제로 쓴 경비가 경비율보다 많다면 장부를 만들어 실제 경비를 인정받는 편이 유리합니다. 간편장부 대상자가 복식부기로 기장해 신고하면 산출세액의 20%(한도 100만 원)를 기장세액공제로 돌려받는 제도도 있습니다.</p>
+
+<h2>프리랜서가 받는 공제와, 받지 못하는 공제</h2>
+<p>사업소득만 있는 경우에도 기본공제(1인당 150만 원), 연금보험료 공제(국민연금 본인 부담분), 노란우산공제 소득공제, 표준세액공제(7만 원)는 받습니다. 반면 직장인 연말정산에서 익숙한 <strong>의료비·교육비·월세·기부금 세액공제는 원칙적으로 받지 못합니다.</strong> 성실사업자이거나 성실신고확인서를 제출한 사업자만 예외적으로 받을 수 있고, 이때는 표준세액공제와 중복해 받을 수 없습니다.</p>
+<p>노란우산공제는 소득공제 한도가 수입 규모에 따라 달라집니다. 수입 4,000만 원 이하 500만 원, 4,000만 원 초과 1억 원 이하 300만 원, 1억 원 초과 200만 원입니다. 폐업·사망 때 목돈을 받는 구조라, 매달 10만~30만 원씩 넣어 두면 5월 세금과 비상금을 같이 챙기는 셈이 됩니다.</p>
+<div class="note">국민연금은 지역가입자로 내는 본인 부담분이 소득공제 대상입니다. 건강보험료는 소득공제 대상이 아니라 필요경비로 처리하는 항목이니, 장부를 쓸 때 구분해서 기록하세요.</div>
+
+<h2>신고 일정과 놓쳤을 때</h2>
+<ul>
+  <li><strong>2027년 5월 1일~31일</strong> — 2026년 귀속 종합소득세 신고. 성실신고확인대상자는 6월 30일까지.</li>
+  <li>홈택스에서 지급명세서로 수입이 미리 채워지므로, 경비와 공제만 확인해 고치면 됩니다. 3.3%로 미리 낸 세액도 자동으로 잡힙니다.</li>
+  <li>기한을 넘기면 무신고 가산세가 붙습니다. 납부세액의 20%와 수입금액의 0.07% 중 큰 금액입니다.</li>
+  <li>장부를 안 만들고 추계로 신고하면 무기장 가산세가 붙을 수 있습니다. 소규모 사업자 등 일부는 빠지지만, 기준에 해당하는지는 신고 전에 확인해야 합니다.</li>
+</ul>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>3.3%는 세금을 다 낸 건가요?</summary><p>아닙니다. 3.3%는 소득세 3%와 지방소득세 0.3%를 합친 미리 내는 세금입니다. 다음 해 5월에 1년치 수입과 경비로 다시 계산해 차액을 정산합니다. 수입이 적으면 돌려받고, 3.3%로 부족할 만큼 소득이 크면 더 냅니다.</p></details>
+<details><summary>부가세 포함 금액에 3.3%를 곱하면 안 되나요?</summary><p>원천징수는 공급가액에 적용합니다. 부가세 포함 330만 원이면 공급가액 300만 원, 원천징수 99,000원입니다. 인적용역은 부가세 면세인 경우가 많으니 세금계산서에 부가세가 따로 적혀 있는지부터 확인하세요.</p></details>
+<details><summary>3.3%와 8.8%는 무엇이 다른가요?</summary><p>3.3%는 계속·반복하는 사업소득, 8.8%는 강연료·원고료 같은 일시적 기타소득입니다. 8.8%는 받은 금액의 60%를 경비로 빼고 남은 40%에 20%와 지방세 2%를 매긴 결과입니다. 기타소득금액이 건별 5만 원 이하면 세금을 떼지 않습니다.</p></details>
+<details><summary>원천징수를 한 번도 안 당했으면 어떻게 되나요?</summary><p>5월에 직접 신고·납부해야 합니다. 미리 낸 세금이 없으니 추가 납부로 나오기 쉽습니다. 기한을 넘기면 무신고 가산세(납부세액의 20% 또는 수입금액의 0.07% 중 큰 금액)가 붙습니다.</p></details>
+<details><summary>프리랜서도 의료비·월세 세액공제를 받을 수 있나요?</summary><p>원칙적으로 근로소득자만 받습니다. 사업소득자는 기본공제·연금보험료 공제·노란우산공제 소득공제와 표준세액공제 7만 원을 받고, 의료비·교육비·월세·기부금 세액공제는 받지 못합니다. 성실사업자나 성실신고확인서를 제출한 경우만 예외입니다.</p></details>
+<details><summary>언제까지 신고해야 하나요?</summary><p>2026년에 번 사업소득은 2027년 5월 1일부터 31일까지 신고합니다. 성실신고확인대상자는 6월 30일까지입니다. 홈택스에서 미리 채워진 신고서를 확인하고 경비·공제만 손보면 됩니다.</p></details>
+
+<h2>함께 볼 만한 것</h2>
+<ul>
+  <li><a href="https://neomat32.github.io/split-calculator/">통장쪼개기 계산기</a> — 프리랜서는 세금 통장을 따로 두는 것이 먼저입니다. 수입이 들어올 때마다 얼마를 옮길지 계산합니다.</li>
+  <li><a href="https://neomat32.github.io/split-calculator/yearend/">연말정산 환급 계산기</a> — 직장인으로 함께 일하는 경우의 카드·연금·월세 공제 계산.</li>
+  <li><a href="https://neomat32.github.io/split-calculator/banseongmun/">반성문 쓰는 법</a> — 미수금·계약 문제로 문서를 써야 할 때의 서식 가이드.</li>
+</ul>
+
+<div class="cta">
+  <h3>세금 떼고 남은 돈, 어디로 보내야 할지까지 정리하려면</h3>
+  <p class="muted">프리랜서·1인사업자용으로 매출·미수금·세금 통장을 한 파일에서 관리하는 엑셀 키트입니다. 3.3%로 미리 낸 세금과 5월에 낼 세금을 따로 볼 수 있게 만들어 두었습니다.</p>
+  <a class="btn" href="https://www.latpeed.com/products/iJCw6" target="_blank" rel="noopener">1인사업자 엑셀 키트 보기</a>
+  <p class="muted" style="margin-top:10px">크몽에서 보려면 → <a href="https://kmong.com/gig/889107" target="_blank" rel="noopener">프리랜서 매출·미수금·세금 자동화 엑셀</a></p>
+</div>
+
+<footer>
+  <p>© 에비던스 실무서식 · 2025년 귀속 경비율 고시와 2026년 세법 기준, 최종 확인 2026-12-14</p>
+  <p>세법과 고시는 매년 바뀌므로 최종 금액은 홈택스·국세청 자료로 확인하세요. 이 페이지는 세무 자문이 아닙니다. · <a href="https://www.latpeed.com/stores/yObVD" target="_blank" rel="noopener">스토어 전체 보기</a></p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function num(id){ var el = document.getElementById(id); var v = parseFloat(el.value); return isNaN(v) || v < 0 ? 0 : v; }
+  function int(id){ return Math.round(num(id)); }
+  function won(v){ return Math.round(v).toLocaleString('ko-KR') + '원'; }
+  function wonSigned(v){ return (v < 0 ? '환급 ' : '추가 납부 ') + Math.round(Math.abs(v)).toLocaleString('ko-KR') + '원'; }
+
+  // 세율표: [상한, 세율, 누진공제]
+  var BR = [
+    [14000000, 0.06, 0],
+    [50000000, 0.15, 1260000],
+    [88000000, 0.24, 5760000],
+    [150000000, 0.35, 15440000],
+    [300000000, 0.38, 19940000],
+    [500000000, 0.40, 25940000],
+    [1000000000, 0.42, 35940000],
+    [Infinity, 0.45, 65940000]
+  ];
+  function calcTax(base){
+    for(var i = 0; i < BR.length; i++){
+      if(base <= BR[i][0]) return Math.max(0, Math.round(base * BR[i][1] - BR[i][2]));
+    }
+    return 0;
+  }
+
+  // ① 지급 건별
+  function calcPay(){
+    var amount = int('amount');
+    var count = Math.max(1, int('count'));
+    var vatIncluded = document.getElementById('vat').value === 'yes';
+    var kind = document.getElementById('kind').value;
+    var base = vatIncluded ? Math.round(amount / 1.1) : amount;
+
+    var bizTax = Math.round(base * 0.03);
+    if(bizTax < 1000) bizTax = 0;
+    var bizWh = bizTax + Math.round(bizTax * 0.1);
+    var bizNet = base - bizWh;
+
+    var etcIncome = Math.round(base * 0.4);
+    var etcWh = 0;
+    if(etcIncome > 50000){
+      var etcTax = Math.round(etcIncome * 0.2);
+      etcWh = etcTax + Math.round(etcTax * 0.1);
+    }
+    var etcNet = base - etcWh;
+
+    var isBiz = kind === 'biz';
+    document.getElementById('base').textContent = won(base) + (count > 1 ? ' × ' + count + '건' : '');
+    document.getElementById('net').textContent = won((isBiz ? bizNet : etcNet) * count);
+    document.getElementById('whLabel').textContent = isBiz ? '원천징수 3.3% (소득세 3% + 지방세 0.3%)' : '원천징수 8.8% (경비 60% 뺀 금액의 20% + 지방세)';
+    document.getElementById('wh').textContent = won((isBiz ? bizWh : etcWh) * count);
+    document.getElementById('otherRow').style.display = 'flex';
+    document.getElementById('other').textContent = isBiz
+      ? won(etcWh) + ' 떼고 ' + won(etcNet) + ' (일시적이면)'
+      : won(bizWh) + ' 떼고 ' + won(bizNet) + ' (계속·반복이면)';
+    document.getElementById('annualLabel').textContent = isBiz
+      ? '1년 내내 같은 금액이면 미리 내는 소득세 합계'
+      : '같은 금액이 1년에 12건이면 떼이는 소득세 합계';
+    document.getElementById('annual').textContent = won((isBiz ? bizTax : Math.round(etcIncome > 50000 ? etcIncome * 0.2 : 0)) * 12);
+
+    var hint = document.getElementById('hint');
+    if(isBiz){
+      hint.innerHTML = '<strong>3.3%는 미리 내는 세금입니다.</strong> 이 금액을 12번 받으면 미리 낸 소득세는 ' +
+        won(bizTax * 12) + '(지방세 별도). 5월에 경비·공제를 반영해 다시 계산하면 돌려받거나 더 낼 수 있습니다. 아래 ②에서 확인하세요.';
+    } else {
+      hint.innerHTML = '<strong>기타소득은 건별 5만 원 기준이 따로 있습니다.</strong> 기타소득금액이 ' + won(etcIncome) +
+        '이라 ' + (etcWh === 0 ? '세금을 떼지 않습니다.' : '8.8%가 적용됩니다.') +
+        ' 연간 기타소득금액이 300만 원을 넘으면 5월에 종합소득세로 합산 신고해야 합니다.';
+    }
+  }
+
+  // ② 연간 정산
+  function calcYear(){
+    var income = num('income') * 10000;   // 원
+    var sel = document.getElementById('upjong').value;
+    var manualEl = document.getElementById('expenseManual');
+    var expense = 0, expenseLabel = '';
+
+    if(sel === 'custom'){
+      manualEl.disabled = false;
+      expense = num('expenseManual') * 10000;
+      expenseLabel = '직접 입력';
+    } else {
+      manualEl.disabled = true;
+      var parts = sel.split(',');
+      var baseRate = parseFloat(parts[0]) / 100;
+      var overRate = parseFloat(parts[1]) / 100;
+      var cap = 40000000;
+      if(income <= cap){
+        expense = income * baseRate;
+      } else {
+        expense = cap * baseRate + (income - cap) * overRate;
+      }
+      expenseLabel = parts[0] + '%' + (income > cap ? ' / 초과분 ' + parts[1] + '%' : '');
+    }
+    if(expense > income) expense = income;
+    expense = Math.round(expense);
+    var bizIncome = Math.max(0, income - expense);
+
+    var family = Math.max(1, int('family'));
+    var basicDed = family * 1500000;
+    var pension = num('pension') * 10000;
+    var retireInput = num('retire') * 10000;
+    var retireLimit = income <= 40000000 ? 5000000 : (income <= 100000000 ? 3000000 : 2000000);
+    var retireDed = Math.min(retireInput, retireLimit);
+
+    var dedTotal = basicDed + pension + retireDed;
+    var taxBase = Math.max(0, bizIncome - dedTotal);
+    var tax = calcTax(taxBase);
+    var decided = Math.max(0, tax - 70000);
+
+    var prepaid = Math.round(income * 0.03);
+    var diff = decided - prepaid;
+    var localDiff = Math.round(decided * 0.1) - Math.round(income * 0.003);
+
+    document.getElementById('expense').textContent = won(expense) + ' (' + expenseLabel + ')';
+    document.getElementById('bizIncome').textContent = won(bizIncome);
+    document.getElementById('deduction').textContent = won(dedTotal) +
+      ' (기본 ' + won(basicDed) + ' + 연금 ' + won(pension) + ' + 노란우산 ' + won(retireDed) + ')';
+    document.getElementById('taxBase').textContent = won(taxBase);
+    document.getElementById('decided').textContent = won(decided);
+    document.getElementById('prepaid').textContent = won(prepaid);
+    document.getElementById('settle').textContent = wonSigned(diff);
+    document.getElementById('settle').style.color = diff > 0 ? '#b42318' : '#0f7b4f';
+    document.getElementById('settleLabel').textContent = diff > 0 ? '5월에 더 낼 소득세' : '5월에 돌려받을 소득세';
+    document.getElementById('local').textContent = wonSigned(localDiff);
+
+    var yh = document.getElementById('yearHint');
+    var msgs = [];
+    if(retireInput > retireLimit){
+      msgs.push('노란우산공제는 이 수입 구간에서 ' + (retireLimit / 10000) + '만 원까지만 소득공제됩니다.');
+    }
+    if(income >= 75000000){
+      msgs.push('<strong>인적용역 수입 7,500만 원 이상은 복식부기 의무 구간입니다.</strong> 이 계산은 추계(경비율) 결과이므로 장부·기준경비율을 함께 확인하세요.');
+    }
+    if(decided === 0){
+      msgs.push('결정세액이 0원이라 미리 낸 세금이 전액 환급 대상입니다.');
+    }
+    if(msgs.length === 0){
+      msgs.push('소득세는 본인 기본공제와 표준세액공제 7만 원만 반영한 추정치입니다. 부양가족·국민연금·노란우산을 넣으면 결과가 달라집니다.');
+    }
+    yh.innerHTML = msgs.join(' ');
+  }
+
+  function refresh(){ calcPay(); calcYear(); }
+
+  ['amount','vat','count','kind'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcPay);
+    document.getElementById(id).addEventListener('change', calcPay);
+  });
+  ['income','upjong','expenseManual','family','pension','retire'].forEach(function(id){
+    document.getElementById(id).addEventListener('input', calcYear);
+    document.getElementById(id).addEventListener('change', calcYear);
+  });
+
+  refresh();
+})();
+</script>
+</body>
+</html>
