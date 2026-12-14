@@ -322,7 +322,8 @@
     var bizTax = Math.round(base * 0.03);
     if(bizTax < 1000) bizTax = 0;
     var bizWh = bizTax + Math.round(bizTax * 0.1);
-    var bizNet = base - bizWh;
+    // 부가세는 받는 사람 몫이 아니라 거래세라, 실수령은 '받은 총액 - 원천징수'입니다.
+    var bizNet = amount - bizWh;
 
     var etcIncome = Math.round(base * 0.4);
     var etcWh = 0;
@@ -330,7 +331,7 @@
       var etcTax = Math.round(etcIncome * 0.2);
       etcWh = etcTax + Math.round(etcTax * 0.1);
     }
-    var etcNet = base - etcWh;
+    var etcNet = amount - etcWh;
 
     var isBiz = kind === 'biz';
     document.getElementById('base').textContent = won(base) + (count > 1 ? ' × ' + count + '건' : '');
