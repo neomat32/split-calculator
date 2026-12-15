@@ -357,11 +357,11 @@
       return;
     }
 
-    var split = filing && dayDiff(basis, filing) > 0 && dayDiff(filing, until) >= 0;
+    var split = filing && dayDiff(basis, filing) > 0 && dayDiff(filing, until) >= 1;
     if(split){
-      var d1 = dayDiff(basis, filing);
-      var d2 = dayDiff(filing, until);
-      if(includeEnd) d2 += 1;
+      // 송달일까지는 고른 이율(송달일 당일 포함), 송달 다음 날부터 12%.
+      var d1 = dayDiff(basis, filing) + 1;
+      var d2 = dayDiff(filing, until) - (includeEnd ? 0 : 1);
       var i1 = interest(principal, rate, d1);
       var i2 = interest(principal, 0.12, d2);
       total = i1 + i2;
