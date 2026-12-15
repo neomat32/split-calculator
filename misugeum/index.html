@@ -364,7 +364,7 @@
       var d2 = dayDiff(filing, until) - (includeEnd ? 0 : 1);
       var i1 = interest(principal, rate, d1);
       var i2 = interest(principal, 0.12, d2);
-      total = i1 + i2;
+      total = Math.round(i1) + Math.round(i2);
 
       seg1Row.style.display = '';
       seg2Row.style.display = '';
