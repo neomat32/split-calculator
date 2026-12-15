@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>떼인 돈 지연이자 계산기 · 내용증명부터 지급명령까지 비용</title>
+<meta name="description" content="못 받은 돈에 붙는 지연이자를 날짜와 이율(민사 5%·상사 6%·소송 중 12%)로 바로 계산합니다. 내용증명 요금 4,320원, 지급명령 인지액, 받아내는 순서 4단계와 소멸시효까지 정리했습니다.">
+<meta name="keywords" content="지연이자 계산기, 미수금 지연이자, 법정이율 5% 6%, 지연손해금 12%, 내용증명 요금, 지급명령 비용, 지급명령 인지대, 떼인 돈 받는 방법, 미수금 소멸시효">
+<meta property="og:title" content="떼인 돈 지연이자 계산기 · 내용증명부터 지급명령까지 비용">
+<meta property="og:description" content="이행기만 지나면 연 5%·6%, 소장이 닿으면 12%. 원금과 날짜로 지연이자를 계산하고, 내용증명·지급명령 비용까지 한 번에 확인하세요.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://neomat32.github.io/split-calculator/misugeum/">
+<meta property="og:image" content="https://neomat32.github.io/split-calculator/og-calculator.png">
+<meta property="og:locale" content="ko_KR">
+<meta name="twitter:card" content="summary">
+<link rel="canonical" href="https://neomat32.github.io/split-calculator/misugeum/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    { "@type": "Question", "name": "약정이자가 없으면 지연이자는 몇 %인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "이자 약정이 없으면 민사 채권은 연 5%(민법 제379조), 상행위로 생긴 채무는 연 6%(상법 제54조)입니다. 사업자 간 거래대금·납품대금은 상사 법정이율 6%가 적용될 수 있고, 개인끼리 빌려준 돈은 5%가 원칙입니다. 약정이자가 있으면 법령의 제한(연 20%) 범위에서 그 이율이 우선합니다." } },
+    { "@type": "Question", "name": "소송하면 처음부터 연 12%가 적용되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "아닙니다. 소송촉진 등에 관한 특례법의 연 12%는 소장(또는 지급명령 신청서)이 채무자에게 송달된 날의 다음 날부터 적용됩니다. 그 전 기간은 약정이자나 민사 5%·상사 6%로 계산합니다. 채무자가 이행의무의 존재나 범위를 다투는 것이 타당하다고 법원이 인정하면 그 범위에서는 12%가 적용되지 않을 수 있습니다." } },
+    { "@type": "Question", "name": "원금 일부를 받았으면 이자는 어떻게 계산하나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "받은 날까지의 이자를 원래 원금으로 계산한 뒤, 받은 돈을 먼저 이자에 충당하고 남은 금액을 원금에서 빼는 순서가 일반적입니다. 그 뒤로는 줄어든 원금으로 다시 계산합니다. 계산기에서는 기간을 끊어 구간별로 계산한 뒤 더하면 됩니다." } },
+    { "@type": "Question", "name": "내용증명만 보내면 소멸시효가 멈추나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "내용증명은 민법 제174조의 '최고'에 해당할 수 있지만, 도달한 날부터 6개월 안에 지급명령 신청이나 소제기 같은 재판상 청구를 하지 않으면 시효중단 효력이 없습니다. 내용증명을 여러 번 다시 보내도 시효가 계속 연장되지는 않습니다." } },
+    { "@type": "Question", "name": "지급명령 신청 비용은 얼마인가요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "지급명령 신청서에는 같은 금액으로 소송할 때 내는 인지액의 10분의 1을 붙입니다. 청구금액 300만 원이면 소장 인지액 15,000원의 10분의 1인 1,500원이고, 전자소송으로 내면 그 10분의 9인 1,350원에서 100원 미만 단수를 버린 1,300원입니다. 여기에 송달료 6회분(당사자 2명이면 약 67,680원)을 따로 예납합니다." } },
+    { "@type": "Question", "name": "상대가 지급명령에 이의신청하면 어떻게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "채무자가 지급명령을 받은 날부터 2주 안에 이의신청을 하면 그 범위에서 지급명령의 효력이 사라지고, 신청한 때에 소송을 제기한 것으로 보아 민사소송 절차로 넘어갑니다. 이때는 소장 인지액에서 이미 낸 인지액을 뺀 차액을 보정해야 합니다. 2주 안에 이의가 없으면 지급명령이 확정되어 확정판결과 같은 효력을 가집니다." } },
+    { "@type": "Question", "name": "얼마나 지나면 못 받게 되나요?",
+      "acceptedAnswer": { "@type": "Answer", "text": "개인 간 대여금 같은 일반 채권은 10년(민법 제162조), 상행위로 생긴 채권은 5년(상법 제64조), 물품대금·공사대금·이자·급료는 3년(민법 제163조), 임금채권은 3년(근로기준법 제49조)입니다. 시효는 권리를 행사할 수 있는 때, 보통 이행기 다음 날부터 진행합니다. 판결이나 지급명령으로 확정되면 그때부터 10년으로 다시 진행합니다." } }
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "지연이자·지급명령 비용 계산기",
+  "url": "https://neomat32.github.io/split-calculator/misugeum/",
+  "applicationCategory": "FinanceApplication",
+  "operatingSystem": "All",
+  "inLanguage": "ko",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "headline": "떼인 돈 지연이자 계산기 · 내용증명부터 지급명령까지 비용",
+  "inLanguage": "ko",
+  "datePublished": "2026-12-15",
+  "dateModified": "2026-12-15",
+  "author": { "@type": "Organization", "name": "에비던스 실무서식" },
+  "publisher": { "@type": "Organization", "name": "에비던스 실무서식" },
+  "mainEntityOfPage": "https://neomat32.github.io/split-calculator/misugeum/"
+}
+</script>
+<style>
+  :root{
+    --ink:#15202b; --sub:#5b6b7b; --line:#e3e8ee; --bg:#f6f8fa;
+    --brand:#1f6feb; --brand-soft:#eaf2ff; --ok:#0f7b4f; --warn:#a3560a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif;
+    line-height:1.7; font-size:16px;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:24px 18px 64px}
+  nav.site{font-size:.85rem; color:var(--sub); margin-bottom:14px}
+  nav.site a{color:var(--sub); text-decoration:none; border-bottom:1px solid var(--line)}
+  header h1{font-size:1.45rem; line-height:1.35; margin:8px 0 6px; letter-spacing:-.02em}
+  header p.lead{margin:0 0 20px; color:var(--sub); font-size:.95rem}
+  h2{font-size:1.12rem; margin:34px 0 10px; letter-spacing:-.01em}
+  h3{font-size:.98rem; margin:20px 0 6px}
+  p{margin:8px 0}
+  .muted{color:var(--sub); font-size:.9rem}
+  ol,ul{padding-left:20px; margin:8px 0}
+  li{margin:6px 0}
+  table{width:100%; border-collapse:collapse; margin:10px 0 4px; font-size:.93rem}
+  th,td{padding:10px 8px; border-bottom:1px solid var(--line); text-align:left; vertical-align:top}
+  th{font-size:.84rem; color:var(--sub); font-weight:600; background:#fbfcfd}
+  td.num,th.num{text-align:right; font-variant-numeric:tabular-nums}
+  .cta{background:var(--brand-soft); border:1px solid #cfe0ff; border-radius:14px; padding:18px; margin-top:18px}
+  .cta h3{margin:0 0 6px; font-size:1.02rem}
+  .cta a.btn{
+    display:inline-block; margin-top:8px; background:var(--brand); color:#fff; text-decoration:none;
+    padding:11px 16px; border-radius:10px; font-weight:700; font-size:.95rem;
+  }
+  details{border-top:1px solid var(--line); padding:12px 0}
+  details:first-of-type{border-top:0}
+  summary{font-weight:600; cursor:pointer; font-size:.95rem}
+  details p{margin:8px 0 0; color:var(--sub); font-size:.9rem}
+  .note{background:#fff8ee; border:1px solid #f3e0c8; color:var(--warn); border-radius:10px; padding:11px 13px; font-size:.88rem; margin:14px 0}
+  blockquote{margin:10px 0; padding:12px 14px; background:#f8fbff; border-left:3px solid #cfe0ff; border-radius:0 10px 10px 0; font-size:.92rem}
+  footer{margin-top:40px; padding-top:16px; border-top:1px solid var(--line); color:var(--sub); font-size:.8rem}
+  footer p{margin:4px 0}
+
+  /* calculator */
+  .calc{background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0 8px}
+  .calc h3{margin:0 0 4px; font-size:1.02rem}
+  .grid{display:grid; grid-template-columns:1fr 1fr; gap:12px 14px; margin-top:14px}
+  .field label{display:block; font-size:.82rem; color:var(--sub); margin-bottom:4px}
+  .field .row{display:flex; align-items:center; gap:6px}
+  .field input{
+    width:100%; padding:9px 10px; border:1px solid var(--line); border-radius:9px;
+    font-size:1rem; font-variant-numeric:tabular-nums; background:#fdfefe; color:var(--ink);
+  }
+  .field input:focus{outline:2px solid #cfe0ff; border-color:var(--brand)}
+  .field input:disabled{background:#f3f5f8; color:var(--sub)}
+  .field .unit{font-size:.82rem; color:var(--sub); white-space:nowrap}
+  select{padding:9px 10px; border:1px solid var(--line); border-radius:9px; font-size:1rem; background:#fdfefe; width:100%}
+  .check{display:flex; align-items:center; gap:7px; margin-top:12px; font-size:.88rem; color:var(--sub)}
+  .check input{width:16px; height:16px}
+  .result{margin-top:18px; border-top:1px solid var(--line); padding-top:16px}
+  .total{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .total .label{font-size:.9rem; color:var(--sub)}
+  .total .amount{font-size:1.6rem; font-weight:800; color:var(--brand); font-variant-numeric:tabular-nums}
+  .kv{display:flex; justify-content:space-between; gap:10px; padding:7px 0; border-bottom:1px dashed var(--line); font-size:.92rem}
+  .kv:last-child{border-bottom:0}
+  .kv .k{color:var(--sub)}
+  .kv .v{font-variant-numeric:tabular-nums; font-weight:600; text-align:right}
+  .hintline{margin:12px 0 0; font-size:.9rem; background:#f8fbff; border:1px solid #e0ebfa; border-radius:10px; padding:11px 13px}
+  .hintline strong{color:var(--brand)}
+  @media (max-width:460px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="site"><a href="https://neomat32.github.io/split-calculator/">통장쪼개기 계산기</a> · <a href="https://neomat32.github.io/split-calculator/yearend/">연말정산 환급 계산기</a> · <a href="https://neomat32.github.io/split-calculator/banseongmun/">반성문 쓰는 법</a> · <a href="https://neomat32.github.io/split-calculator/freelance-tax/">프리랜서 3.3%</a> · 떼인 돈</nav>
+
+<header>
+  <h1>떼인 돈, 이자까지 얼마나 붙을까 — 지연이자 계산과 받아내는 순서</h1>
+  <p class="lead">납품은 했는데 대금이 안 들어오고, 갚기로 한 날은 한참 지났습니다. 이때 붙는 돈은 원금의 몇 %일까요. 금액과 날짜만 넣어 지연이자를 계산하고, 내용증명 요금과 지급명령 인지액까지 이어서 확인하세요.</p>
+</header>
+
+<div class="calc">
+  <h3>① 지연이자 — 원금과 날짜로 계산</h3>
+  <p class="muted" style="margin:0 0 2px">기산일은 <b>갚기로 한 날의 다음 날</b>이 보통입니다. 소장(지급명령 신청서)을 보냈다면 송달일을 넣어 12% 구간을 나눠 계산합니다.</p>
+  <div class="grid">
+    <div class="field"><label for="principal">원금 (받지 못한 금액)</label><div class="row"><input id="principal" type="number" inputmode="numeric" min="0" step="10000" value="3000000"><span class="unit">원</span></div></div>
+    <div class="field"><label for="basis">기산일 (이자가 붙기 시작한 날)</label><div class="row"><input id="basis" type="date" value="2025-11-01"></div></div>
+    <div class="field"><label for="until">종료일 (계산하는 날)</label><div class="row"><input id="until" type="date" value="2026-12-15"></div></div>
+    <div class="field"><label for="rate">이율</label>
+      <select id="rate">
+        <option value="0.05" selected>민사 법정이율 5% (개인 간, 약정 없음)</option>
+        <option value="0.06">상사 법정이율 6% (사업자 간 거래)</option>
+        <option value="0.12">소송촉진법 12% (소장 송달 다음 날부터)</option>
+        <option value="custom">약정이자 직접 입력</option>
+      </select>
+    </div>
+    <div class="field"><label for="custom">약정이자 (연 %)</label><div class="row"><input id="custom" type="number" inputmode="decimal" min="0" max="20" step="0.1" value="0" disabled><span class="unit">%</span></div></div>
+    <div class="field"><label for="filing">소장·지급명령 송달일 (선택)</label><div class="row"><input id="filing" type="date"></div></div>
+  </div>
+  <label class="check"><input id="includeEnd" type="checkbox" checked> 종료일 하루를 더 넣어 계산 (종료일까지 포함)</label>
+  <div class="result">
+    <div class="total">
+      <span class="label">지연이자 합계</span>
+      <span class="amount" id="total">-</span>
+    </div>
+    <div class="kv"><span class="k">계산 일수</span><span class="v" id="days">-</span></div>
+    <div class="kv"><span class="k">원금 + 이자</span><span class="v" id="sum">-</span></div>
+    <div class="kv"><span class="k">하루 이자 (첫 구간 기준)</span><span class="v" id="daily">-</span></div>
+    <div class="kv" id="seg1Row" style="display:none"><span class="k" id="seg1K">구간 1</span><span class="v" id="seg1">-</span></div>
+    <div class="kv" id="seg2Row" style="display:none"><span class="k" id="seg2K">구간 2</span><span class="v" id="seg2">-</span></div>
+  </div>
+  <p class="hintline" id="hint">-</p>
+</div>
+
+<div class="calc">
+  <h3>② 지급명령 — 신청 비용은 얼마인가</h3>
+  <p class="muted" style="margin:0 0 2px">지급명령 신청서에는 같은 금액으로 소송할 때 내는 인지액의 <b>10분의 1</b>을 붙입니다. 전자소송이면 그 10분의 9만 냅니다.</p>
+  <div class="grid">
+    <div class="field"><label for="claim">청구금액 (이자 제외 원금)</label><div class="row"><input id="claim" type="number" inputmode="numeric" min="0" step="10000" value="3000000"><span class="unit">원</span></div></div>
+    <div class="field"><label for="channel">제출 방법</label>
+      <select id="channel"><option value="paper" selected>서면 (법원 창구·우편)</option><option value="electronic">전자소송</option></select>
+    </div>
+  </div>
+  <div class="result">
+    <div class="total">
+      <span class="label">낼 인지액</span>
+      <span class="amount" id="fee">-</span>
+    </div>
+    <div class="kv"><span class="k">같은 금액 소송의 인지액</span><span class="v" id="baseFee">-</span></div>
+    <div class="kv"><span class="k">지급명령 인지액 (소장 인지의 1/10)</span><span class="v" id="orderFee">-</span></div>
+    <div class="kv"><span class="k">송달료 예상 (1회 5,640원 × 6회 × 2명)</span><span class="v">67,680원</span></div>
+    <div class="kv"><span class="k">처음 내는 돈 합계 (인지 + 송달료)</span><span class="v" id="totalFee">-</span></div>
+  </div>
+  <p class="hintline" id="feeHint">-</p>
+</div>
+
+<h2>지연이자가 붙는 이율은 네 가지입니다</h2>
+<p>같은 원금이라도 어떤 이율을 쓰느냐에 따라 받는 금액이 두 배 넘게 벌어집니다. 순서는 이렇습니다 — 약정이 있으면 약정이자, 없으면 민사 5% 또는 상사 6%, 소송에 들어가 송달된 다음 날부터는 12%.</p>
+<table>
+  <thead>
+    <tr><th>구분</th><th>이율</th><th>적용되는 경우</th></tr>
+  </thead>
+  <tbody>
+    <tr><td>약정이자</td><td class="num">연 20% 한도</td><td>계약서·차용증에 이자를 정한 경우. 이자제한법상 최고이율(연 20%)을 넘는 부분은 무효입니다.</td></tr>
+    <tr><td>민사 법정이율</td><td class="num">연 5%</td><td>이자 약정이 없고 상행위도 아닌 금전채무 (민법 제379조). 개인끼리 빌려준 돈, 개인이 산 물건 대금 등.</td></tr>
+    <tr><td>상사 법정이율</td><td class="num">연 6%</td><td>상행위로 생긴 채무 (상법 제54조). 사업자 간 외상대금·납품대금, 영업을 위한 차입.</td></tr>
+    <tr><td>소송촉진법 이율</td><td class="num">연 12%</td><td>소장이나 지급명령 신청서가 채무자에게 송달된 날의 <b>다음 날</b>부터 (소송촉진 등에 관한 특례법 제3조).</td></tr>
+  </tbody>
+</table>
+<p>계산식은 단리입니다. <strong>이자 = 원금 × 연이율 × 지난 일수 ÷ 365.</strong> 월 단위가 아니라 실제 날짜 수로 계산하고, 윤년이 끼어도 365일로 나눕니다. 이자에 다시 이자가 붙는 복리는 법정이율 계산에 쓰지 않습니다.</p>
+<p class="muted">원금 300만 원 기준 비교 — 30일: 5% 12,329원 / 6% 14,795원 / 12% 29,589원 · 1년(365일): 150,000원 / 180,000원 / 360,000원.</p>
+
+<h2>"언제부터"가 금액을 가릅니다 — 기산일</h2>
+<table>
+  <thead><tr><th>상황</th><th>기산일</th></tr></thead>
+  <tbody>
+    <tr><td>갚기로 한 날(이행기)을 정했다</td><td>그 날의 <b>다음 날</b>. 따로 독촉하지 않아도 지체 책임이 생깁니다.</td></tr>
+    <tr><td>날짜를 정하지 않았다</td><td>이행을 청구한 때부터. 내용증명에 기한을 적었다면 그 기한 다음 날부터로 두는 편이 계산이 분명합니다.</td></tr>
+    <tr><td>일부만 받았다</td><td>받은 날까지는 원래 원금으로, 그 뒤로는 남은 원금으로 나눠 계산합니다.</td></tr>
+    <tr><td>소장·지급명령을 보냈다</td><td>송달된 다음 날부터 12% 구간이 시작됩니다. 그 전 기간은 5%·6% 또는 약정이자.</td></tr>
+  </tbody>
+</table>
+<p>청구서에는 보통 이렇게 한 줄로 씁니다.</p>
+<blockquote>"3,000,000원 및 이에 대하여 2025. 11. 2.부터 지급명령 정본 송달일까지는 연 5%, 그 다음 날부터 다 갚는 날까지는 연 12%의 각 비율로 계산한 돈"</blockquote>
+
+<h2>받아내는 순서 — 독촉에서 강제집행까지</h2>
+<table>
+  <thead><tr><th>단계</th><th>무엇을 하나</th><th class="num">비용</th></tr></thead>
+  <tbody>
+    <tr><td>1. 증거 정리</td><td>계약서·발주서, 세금계산서, 납품·검수 자료, 송금 내역, 카톡·메일. "무엇을 언제 약속했고 무엇이 남았는지"를 한 장으로 만듭니다.</td><td class="num">0원</td></tr>
+    <tr><td>2. 내용증명</td><td>금액과 지급 기한을 정해 보냅니다. 우체국이 발송 사실과 내용을 보관해 도달 증거가 됩니다.</td><td class="num">4,320원부터</td></tr>
+    <tr><td>3. 지급명령</td><td>채무자 주소지 관할 법원에 신청. 상대가 2주 안에 이의하지 않으면 확정되어 확정판결과 같은 효력이 생깁니다.</td><td class="num">청구금액의 1/10 인지</td></tr>
+    <tr><td>4. 강제집행</td><td>확정된 지급명령으로 재산명시, 급여·예금 채권 압류. 상대가 이의하면 3단계가 소송으로 넘어가고 인지 차액을 보정합니다.</td><td class="num">집행 비용 별도</td></tr>
+  </tbody>
+</table>
+<div class="note">내용증명은 "보냈다"는 사실을 남기는 도구입니다. 상대가 갚아야 한다는 의무를 새로 만들거나, 채무가 있다는 것을 확정해 주지는 않습니다. 그래서 금액의 근거(계약서·세금계산서·납품 확인)를 함께 보관해야 합니다.</div>
+
+<h2>내용증명 요금 — 2026년 기준</h2>
+<p>인터넷우체국에서 1장짜리를 1명에게 등기통상으로 보내면 <strong>4,320원</strong>(우편요금 500 + 등기수수료 2,400 + 내용증명수수료 1,300 + 제작수수료 90 + 등본파일 30)입니다. 익일특급은 5,320원, 배달증명을 붙이면 2,070원이 더 붙습니다.</p>
+<table>
+  <thead><tr><th>항목</th><th class="num">요금</th></tr></thead>
+  <tbody>
+    <tr><td>내용증명수수료 (등본 첫 1매)</td><td class="num">1,300원</td></tr>
+    <tr><td>1매 초과마다</td><td class="num">650원</td></tr>
+    <tr><td>등기수수료</td><td class="num">2,400원</td></tr>
+    <tr><td>우편요금 (25g까지)</td><td class="num">500원</td></tr>
+    <tr><td>배달증명 (선택)</td><td class="num">2,070원</td></tr>
+  </tbody>
+</table>
+<p class="muted">요금은 우정사업본부·인터넷우체국 요금표(2026-12 확인) 기준입니다. 매수가 늘면 봉투 규격과 우편요금이 달라지므로 결제 화면 금액이 최종입니다.</p>
+
+<h2>지급명령 비용과 절차</h2>
+<p>관할은 <strong>채무자 주소지의 지방법원(지원)</strong>입니다. 신청서에 인지액을 붙이고 송달료를 예납하면, 법원이 상대를 심문하지 않고 지급명령을 내립니다. 상대가 받은 날부터 2주 안에 이의하지 않으면 확정됩니다.</p>
+<table>
+  <thead><tr><th>청구금액</th><th class="num">지급명령 인지액</th><th class="num">전자소송</th></tr></thead>
+  <tbody>
+    <tr><td>1,000만 원 미만</td><td class="num">청구금액 × 0.0005</td><td class="num">× 0.9</td></tr>
+    <tr><td>1,000만 ~ 1억 원</td><td class="num">청구금액 × 0.00045 + 500원</td><td class="num">× 0.9</td></tr>
+    <tr><td>1억 ~ 10억 원</td><td class="num">청구금액 × 0.0004 + 5,500원</td><td class="num">× 0.9</td></tr>
+    <tr><td>예시: 300만 원</td><td class="num">1,500원</td><td class="num">1,300원</td></tr>
+  </tbody>
+</table>
+<p class="muted">인지액이 1,000원 미만이면 1,000원으로 하고, 100원 미만 단수는 버립니다. 원금과 함께 청구하는 지연이자는 보통 인지액 계산(소가)에 넣지 않습니다. 송달료는 당사자 1인당 6회분을 예납하고, 남으면 사건 종료 후 돌려받습니다.</p>
+
+<h2>시효 — 받을 수 있는 기간이 정해져 있습니다</h2>
+<table>
+  <thead><tr><th>채권</th><th class="num">기간</th><th>근거</th></tr></thead>
+  <tbody>
+    <tr><td>개인 간 대여금 등 일반 채권</td><td class="num">10년</td><td>민법 제162조</td></tr>
+    <tr><td>상행위로 생긴 채권 (사업자 간 거래대금)</td><td class="num">5년</td><td>상법 제64조</td></tr>
+    <tr><td>물품대금·공사대금·이자·급료</td><td class="num">3년</td><td>민법 제163조</td></tr>
+    <tr><td>임금채권</td><td class="num">3년</td><td>근로기준법 제49조</td></tr>
+    <tr><td>판결·지급명령으로 확정된 채권</td><td class="num">10년</td><td>민법 제165조</td></tr>
+  </tbody>
+</table>
+<p>시효는 권리를 행사할 수 있는 때, 보통 이행기 다음 날부터 흐릅니다. 내용증명을 보냈다면 도달일부터 <strong>6개월 안에</strong> 지급명령 신청이나 소제기를 해야 시효중단 효력이 남습니다(민법 제174조). 내용증명을 여러 번 다시 보내도 6개월이 새로 시작되지는 않습니다.</p>
+
+<h2>자주 틀리는 계산 다섯 가지</h2>
+<ol>
+  <li><strong>부가세 포함 금액에 이자를 계산</strong> — 지연이자는 공급가액(부가세 제외) 기준입니다. 세금계산서의 공급가액을 원금으로 넣으세요.</li>
+  <li><strong>상사 6%와 민사 5%를 뒤바꿔 적용</strong> — 사업자끼리 오간 납품·용역 대금은 6%, 개인 간 돈은 5%가 출발점입니다.</li>
+  <li><strong>처음부터 12%를 적용</strong> — 12%는 소장·지급명령이 송달된 다음 날부터입니다. 그 전 기간은 5%·6% 또는 약정이자로 따로 계산합니다.</li>
+  <li><strong>일부 변제를 반영하지 않음</strong> — 중간에 받은 돈이 있으면 그 날까지 끊어 계산하고, 남은 원금으로 다시 계산합니다.</li>
+  <li><strong>내용증명만 보내고 6개월을 넘김</strong> — 최고만으로는 시효가 확정적으로 끊기지 않습니다.</li>
+</ol>
+
+<h2>자주 묻는 질문</h2>
+<details><summary>약정이자가 없으면 지연이자는 몇 %인가요?</summary><p>민사 채권은 연 5%, 상행위로 생긴 채무는 연 6%입니다. 사업자 간 외상대금은 6%가 적용될 수 있고, 개인끼리 빌려준 돈은 5%가 원칙입니다. 약정이자가 있으면 연 20% 한도 안에서 그 이율이 우선합니다.</p></details>
+<details><summary>소송하면 처음부터 연 12%가 적용되나요?</summary><p>아닙니다. 소장이나 지급명령 신청서가 상대에게 송달된 다음 날부터 12%입니다. 그 전 기간은 5%·6%나 약정이자로 계산합니다. 상대가 이행의무의 존재나 범위를 다투는 것이 타당하다고 법원이 보면 그 범위에서는 12%가 빠질 수 있습니다.</p></details>
+<details><summary>원금 일부를 받았으면 이자는 어떻게 계산하나요?</summary><p>받은 날까지 원래 원금으로 이자를 계산하고, 받은 돈을 이자에 먼저 충당한 뒤 남는 금액을 원금에서 뺍니다. 그 뒤로는 줄어든 원금으로 다시 계산하세요. 계산기에서는 기간을 나눠 두 번 계산한 뒤 더하면 됩니다.</p></details>
+<details><summary>내용증명만 보내면 소멸시효가 멈추나요?</summary><p>멈춘 것처럼 보이지만 확정은 아닙니다. 도달일부터 6개월 안에 지급명령 신청이나 소제기 같은 재판상 청구를 해야 시효중단 효력이 남습니다. 반복 발송으로 6개월이 계속 연장되지는 않습니다.</p></details>
+<details><summary>지급명령 신청 비용은 얼마인가요?</summary><p>소장 인지액의 10분의 1입니다. 300만 원이면 1,500원, 전자소송이면 1,350원에서 100원 미만 단수를 버린 1,300원입니다. 인지액보다 송달료가 큰 경우가 많습니다 — 1회 5,640원(2026년 7월부터) × 6회 × 당사자 수로, 양쪽 1명씩이면 67,680원입니다. 상대가 이의해 소송으로 넘어가면 소장 인지액과의 차액을 보정합니다.</p></details>
+<details><summary>상대가 지급명령에 이의신청하면 어떻게 되나요?</summary><p>받은 날부터 2주 안에 이의하면 그 범위에서 지급명령 효력이 사라지고, 신청한 때에 소송을 낸 것으로 보아 민사소송으로 넘어갑니다. 2주 안에 이의가 없으면 확정되어 확정판결과 같은 효력, 곧 집행권원이 됩니다.</p></details>
+<details><summary>계산기 결과를 청구서에 그대로 써도 되나요?</summary><p>참고값으로 쓰세요. 계산기는 단리·365일 기준으로 계산하고 실제 청구서는 구간을 나눠 기재하는 것이 정확합니다. 금액이 크거나 상대가 다툴 가능성이 있으면 변호사 상담을 권합니다.</p></details>
+
+<h2>함께 볼 만한 것</h2>
+<ul>
+  <li><a href="https://neomat32.github.io/split-calculator/">통장쪼개기 계산기</a> — 들어온 돈을 세금·고정비·생활비로 나눠 두면 미수금이 생겨도 버틸 여유가 생깁니다.</li>
+  <li><a href="https://neomat32.github.io/split-calculator/freelance-tax/">프리랜서 3.3% 계산기</a> — 미수금이 들어올 때 떼이는 3.3%와 5월 정산.</li>
+  <li><a href="https://neomat32.github.io/split-calculator/banseongmun/">반성문·탄원서 쓰는 법</a> — 형사 사건 쪽 문서가 필요할 때.</li>
+</ul>
+
+<div class="cta">
+  <h3>미수금과 세금을 한 파일에서 관리하려면</h3>
+  <p class="muted">거래처별 매출·입금·미수금과 부가세·소득세를 한 엑셀에서 보는 1인사업자 키트입니다. 연체일수와 지연이자까지 표시되도록 만들어 두었습니다.</p>
+  <a class="btn" href="https://www.latpeed.com/products/iJCw6" target="_blank" rel="noopener">1인사업자 엑셀 키트 보기</a>
+  <p class="muted" style="margin-top:10px">내용증명 문구 3종이 들어 있는 서식집 → <a href="https://kmong.com/gig/889094" target="_blank" rel="noopener">반성문·탄원서·내용증명 템플릿 10종</a> · 크몽 엑셀 키트 → <a href="https://kmong.com/gig/889107" target="_blank" rel="noopener">매출·미수금·세금 자동화</a></p>
+</div>
+
+<footer>
+  <p>© 에비던스 실무서식 · 법령과 요금은 2026-12-15 기준으로 확인했습니다.</p>
+  <p>이 페이지는 일반적인 계산과 절차를 정리한 참고 자료이며 법률 자문이 아닙니다. 사건의 사실관계에 따라 결과가 달라지므로, 실제 청구 전에는 담당 기관이나 변호사의 확인을 받으세요. · <a href="https://www.latpeed.com/stores/yObVD" target="_blank" rel="noopener">스토어 전체 보기</a></p>
+</footer>
+
+</div>
+
+<script>
+(function(){
+  function num(id){ var el = document.getElementById(id); var v = parseFloat(el.value); return isNaN(v) || v < 0 ? 0 : v; }
+  function won(v){ return Math.round(v).toLocaleString('ko-KR') + '원'; }
+  function pct(v){ return (v * 100).toFixed(v * 100 % 1 === 0 ? 0 : 2) + '%'; }
+  function dateVal(id){ var el = document.getElementById(id); return el.value ? new Date(el.value + 'T00:00:00') : null; }
+  function dayDiff(a, b){ return Math.round((b - a) / 86400000); }
+  function interest(principal, rate, days){ return principal * rate * days / 365; }
+
+  // ① 지연이자
+  function calcInterest(){
+    var principal = num('principal');
+    var basis = dateVal('basis');
+    var until = dateVal('until');
+    var rateSel = document.getElementById('rate').value;
+    var rate = rateSel === 'custom' ? num('custom') / 100 : parseFloat(rateSel);
+    var filing = dateVal('filing');
+    var includeEnd = document.getElementById('includeEnd').checked;
+
+    document.getElementById('custom').disabled = rateSel !== 'custom';
+
+    var totalDays = basis && until ? dayDiff(basis, until) : 0;
+    if(totalDays > 0 && includeEnd) totalDays += 1;
+
+    var seg1Row = document.getElementById('seg1Row');
+    var seg2Row = document.getElementById('seg2Row');
+    var total = 0;
+    var hint = '';
+
+    if(!basis || !until || totalDays <= 0){
+      document.getElementById('total').textContent = '-';
+      document.getElementById('days').textContent = '-';
+      document.getElementById('sum').textContent = '-';
+      document.getElementById('daily').textContent = '-';
+      seg1Row.style.display = 'none';
+      seg2Row.style.display = 'none';
+      document.getElementById('hint').textContent = '기산일과 종료일을 확인하세요. 종료일이 기산일보다 앞서면 계산되지 않습니다.';
+      return;
+    }
+
+    var split = filing && dayDiff(basis, filing) > 0 && dayDiff(filing, until) >= 0;
+    if(split){
+      var d1 = dayDiff(basis, filing);
+      var d2 = dayDiff(filing, until);
+      if(includeEnd) d2 += 1;
+      var i1 = interest(principal, rate, d1);
+      var i2 = interest(principal, 0.12, d2);
+      total = i1 + i2;
+
+      seg1Row.style.display = '';
+      seg2Row.style.display = '';
+      document.getElementById('seg1K').textContent = '구간 1 · ' + pct(rate) + ' × ' + d1.toLocaleString('ko-KR') + '일';
+      document.getElementById('seg1').textContent = won(i1);
+      document.getElementById('seg2K').textContent = '구간 2 · 12% × ' + d2.toLocaleString('ko-KR') + '일';
+      document.getElementById('seg2').textContent = won(i2);
+      hint = '<strong>송달일 다음 날부터 12%</strong>가 적용되는 구간을 나눠 계산했습니다. 송달 전 기간은 고른 이율(' + pct(rate) + ')로 계산했습니다.';
+    } else {
+      total = interest(principal, rate, totalDays);
+      seg1Row.style.display = 'none';
+      seg2Row.style.display = 'none';
+      hint = '<strong>' + pct(rate) + ' × ' + totalDays.toLocaleString('ko-KR') + '일</strong> 기준입니다. 소송을 제기했다면 위의 송달일을 넣어 12% 구간을 나눠 보세요.';
+      if(filing) hint = '송달일이 기산일 이후·종료일 이전일 때만 구간이 나뉩니다. 입력한 송달일을 확인하세요.';
+    }
+
+    document.getElementById('total').textContent = won(total);
+    document.getElementById('days').textContent = totalDays.toLocaleString('ko-KR') + '일';
+    document.getElementById('sum').textContent = won(principal + total);
+    document.getElementById('daily').textContent = won(principal * (rate || 0) / 365);
+    document.getElementById('hint').innerHTML = hint;
+  }
+
+  // ② 지급명령 인지액
+  function baseFeeFor(claim){
+    if(claim <= 0) return 0;
+    var fee;
+    if(claim < 10000000) fee = claim * 0.005;
+    else if(claim < 100000000) fee = claim * 0.0045 + 5000;
+    else if(claim < 1000000000) fee = claim * 0.004 + 55000;
+    else fee = claim * 0.0035 + 555000;
+    return fee;
+  }
+  function floor100(v){
+    if(v < 1000) return 1000;
+    return Math.floor(v / 100) * 100;
+  }
+  function calcFee(){
+    var claim = num('claim');
+    var electronic = document.getElementById('channel').value === 'electronic';
+    var base = baseFeeFor(claim);
+    var order = floor100(base / 10);
+    var pay = electronic ? floor100(order * 0.9) : order;
+
+    document.getElementById('baseFee').textContent = claim > 0 ? won(floor100(base)) : '-';
+    document.getElementById('orderFee').textContent = claim > 0 ? won(order) : '-';
+    document.getElementById('fee').textContent = claim > 0 ? won(pay) : '-';
+    document.getElementById('totalFee').textContent = claim > 0 ? won(pay + 67680) : '-';
+    document.getElementById('feeHint').innerHTML = claim > 0
+      ? '<strong>' + won(claim) + '</strong> 청구 기준입니다. 인지액은 1,000원 미만이면 1,000원으로 올리고 100원 미만은 버립니다. 송달료는 1회 5,640원(2026년 7월부터) × 6회 × 당사자 수로 계산했고, 상대가 1명이면 67,680원입니다.'
+      : '청구금액을 입력하세요.';
+  }
+
+  ['principal','basis','until','rate','custom','filing','includeEnd'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', calcInterest);
+    el.addEventListener('change', calcInterest);
+  });
+  ['claim','channel'].forEach(function(id){
+    var el = document.getElementById(id);
+    el.addEventListener('input', calcFee);
+    el.addEventListener('change', calcFee);
+  });
+
+  calcInterest();
+  calcFee();
+})();
+</script>
+</body>
+</html>
