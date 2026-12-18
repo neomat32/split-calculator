@@ -46,4 +46,4 @@ sitemap.xml, sitemap-pages.xml, robots.txt
 
 ---
 
-만든 사람: 튜링랩 · 실무 서식·엑셀 키트는 [래피드 스토어](https://www.latpeed.com/stores/yObVD)와 [크몽](https://kmong.com/gig/889094)에서 판매하고 있습니다. 무료 체크리스트(0원)는 [여기](https://www.latpeed.com/products/eD_qk)에서 받을 수 있습니다.
+만든 사람: 튜링랩 · 실무 서식·엑셀 키트는 [래피드 스토어](https://www.latpeed.com/stores/yObVD)와 [크몽](https://kmong.com/gig/889094)에서 판매하고 있습니다. 프리랜서 경비 영수증 자동 분류 엑셀은 [크몽 9,000원](https://kmong.com/gig/908235)에 있습니다. 무료 체크리스트(0원)는 [여기](https://www.latpeed.com/products/eD_qk)에서 받을 수 있습니다.
